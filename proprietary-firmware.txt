@@ -1,0 +1,46 @@
+# Firmware written to the target slot by the ROM zip and OTAs (radio/).
+# The factory package leaves every _b partition empty and the bootloader is
+# locked, so an update that only carries the ROM would switch to a slot that
+# cannot start. Same set as the TB520FU (lapis) release packages.
+#
+# From TB710FU_ROW_OPEN_USER_Q00019.0_A16_ZUI_17.5.04.082_ST_260817, zero padded
+# to 4096 bytes (the payload generator would resize the files in place).
+# Partition = stock file: aop=aop.mbn, aop_config=aop_devcfg.mbn,
+# bluetooth=BTFM.bin, cpucp=cpucp.elf, cpucp_dtb=cpucp_dtbs.elf,
+# devcfg=devcfg.mbn, dsp=dspso.bin, featenabler=featenabler.mbn,
+# hyp=hypvm.mbn, imagefv=imagefv.elf, keymaster=keymint.mbn,
+# modem=NON-HLOS.bin, multiimgoem=multi_image.mbn,
+# multiimgqti=multi_image_qti.mbn, pvmfw=pvmfw.img, qupfw=qupv3fw.elf,
+# shrm=shrm.elf, spuservice=spu_service.mbn, tz=tz.mbn, uefi=uefi.elf,
+# uefisecapp=uefi_sec.mbn, xbl=xbl_s.melf, xbl_config=xbl_config.elf,
+# xbl_ramdump=XblRamdump.elf
+
+aop.img;AB|300f52b69a1e434919d7277e18d391d23db5ce38
+aop_config.img;AB|815afd8de2988624bccc6dae6ea442e7c5466eca
+bluetooth.img;AB|220458106935ed0e968fe202aee3eadcdd2bca34
+cpucp.img;AB|c871e2252d091c22e3b7588c8b7fdc1f08cb1970
+cpucp_dtb.img;AB|6e9cdb10ecaf224d8a8a43ff20c367c38a0be5fa
+devcfg.img;AB|85ec6a065ae14ca2c22932c0a5ffc44ccb9ebe30
+dsp.img;AB|8d74c6dc152b8ac96659681bfd2167a6ba080a9a
+featenabler.img;AB|97e77f54d371c5b38830ce51ab76a113fb753d3a
+hyp.img;AB|cfad65fde3a02bb4d9d3d382c7926c0dbad6913e
+imagefv.img;AB|3802a133f753b04e91507bc5ff788109be82fee4
+keymaster.img;AB|e2b863d2f1f074b7b8fa4321ebf8a2623487d179
+modem.img;AB|c1ed811e48dc3518767c5fe6741396499ab12e47
+multiimgoem.img;AB|3a3b4001881c4ebbf31306700356fbe072487acb
+multiimgqti.img;AB|66578cd1ef4ea947ed5294212b0902cf0520579e
+pvmfw.img;AB|b14a62f773ebfa8e5e0a5ce7a1551088ee6822a9
+qupfw.img;AB|840c2f08baab370527c96c7177ee521d632811f6
+shrm.img;AB|03a24f3acae4896895ef63874edc3142b22c4080
+spuservice.img;AB|d31af0007c0300d603b616880de9268fbdd78edd
+tz.img;AB|007d702f345d3f6e30b3e6e2a3cf846505ebccab
+uefi.img;AB|ba4011fe766683e44dc65fc44faf5af7514a1a5c
+uefisecapp.img;AB|0e79b02d24dced2b0178cdd7ea0b6367dc1ba444
+xbl.img;AB|869fce9ad1e26213bca308d876ef2a73c8f57405
+xbl_config.img;AB|3aa6b7bea39c35038b4f9d84dd24b3f465423acd
+xbl_ramdump.img;AB|260bb174bd6479bbbf06dd79db6f819a482a7b8b
+
+# Not the 082 abl: the 082 one also carries the Lenovo production AVB key that
+# signs stock images. This is abl_a of the device (older ROW build), which only
+# carries testkey_rsa4096, the key of these builds.
+abl.img;AB|51425ada4671f3e8ceea2c8d900cbb7a383a2c73

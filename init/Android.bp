@@ -1,0 +1,17 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+sh_binary {
+    name: "init.lenovo.region.sh",
+    src: "init.lenovo.region.sh",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.lenovo.region.rc",
+    src: "init.lenovo.region.rc",
+    sub_dir: "init",
+    vendor: true,
+}

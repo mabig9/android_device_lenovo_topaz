@@ -1,0 +1,5 @@
+# Generated from the stock 082 odm/etc/build.prop
+# (TB710FU_ROW_OPEN_USER_Q00019.0_A16_ZUI_17.5.04.082_ST_260817).
+
+# from variable ADDITIONAL_ODM_PROPERTIES
+ro.vendor.qti.va_odm.support=1

@@ -1,0 +1,18 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// TB710FU bring-up only: installed when TOPAZ_DEBUG=true (topaz-debug.mk).
+
+sh_binary {
+    name: "topaz_bootlog.sh",
+    src: "topaz_bootlog.sh",
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
+    name: "topaz_bootlog.rc",
+    src: "topaz_bootlog.rc",
+    sub_dir: "init",
+    system_ext_specific: true,
+}

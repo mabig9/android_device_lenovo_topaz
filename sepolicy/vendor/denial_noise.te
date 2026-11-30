@@ -1,0 +1,22 @@
+# Denials without a functional effect, not audited (11/29 enforcing boots).
+
+# Developer options: SettingsLib SystemPropPoker transacts SYSPROPS_TRANSACTION
+# on every registered service; the ones system_app may not call are skipped.
+# The kernel rate limit logs a different few each time (seen: HALs audio,
+# bootctl, camera, health, memtrack, power, sensors, thermal, gatekeeper,
+# identity, keymint; daemons cnd, ims, imsrtp, ims_dcservice, qms), so cover
+# the vendor side as a whole. Not audited only, nothing is granted; a real
+# system_app -> vendor binder denial is hidden too (debug with permissive).
+dontaudit system_app { domain -coredomain }:binder call;
+
+# Apps looking up the QTI qspm HAL (Android System Intelligence,
+# pcc_component); the QTI policy does the same for gmscore_app.
+dontaudit appdomain vendor_hal_qspmhal_service:service_manager find;
+
+# QTI apps reading unset (default_prop) properties
+dontaudit {
+    vendor_timeservice_app
+    vendor_cs_app
+    vendor_qtidataservices_app
+    vendor_qms_app
+} default_prop:file read;

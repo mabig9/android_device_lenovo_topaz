@@ -1,0 +1,6 @@
+runtime_resource_overlay {
+    name: "UpdaterTopazResTarget",
+    product_specific: true,
+    // hardware/lenovo/custom points the updater at the TB520FU folder
+    overrides: ["UpdaterResTarget"],
+}

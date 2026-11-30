@@ -1,0 +1,36 @@
+# ro.vendor.config.lgsi.* (vendor.prop): Lenovo device/pen identity read by
+# PenService, ZuiUDevice and other Lenovo apps
+vendor_public_prop(vendor_lenovo_config_prop)
+
+# ro.vendor.lenovo.dtb_region: package variant (PRC / ROW), read by the updater
+vendor_public_prop(vendor_lenovo_region_prop)
+
+# vendor.lenovo.charge_hold: a Lenovo charge limit holds charging. Set by
+# lenovo-input in the system server, read by the health HAL to report
+# LONG_LIFE. Public, as a system_ext type would need a compat mapping entry.
+vendor_public_prop(vendor_lenovo_charge_hold_prop)
+
+# Dolby Vision
+vendor_internal_prop(vendor_dolbyv_prop)
+
+# ro.odm.lenovo.* set by the stock Lenovo odm build.prop (stock label)
+vendor_public_prop(vendor_lenovotb_init_prop)
+set_prop(vendor_init, vendor_lenovotb_init_prop)
+
+# vendor.zui.leai.vsr.state: video super resolution state, set by the QTI
+# codec service (stock 082 label and rule; stock types it as a system
+# property, here it is a vendor one as it never leaves the vendor side)
+vendor_internal_prop(vendor_zui_leai_vsr_state_prop)
+set_prop(mediacodec, vendor_zui_leai_vsr_state_prop)
+
+# Stock 082 lets every domain read the Lenovo identity props
+# ("allow domain lgsi_core_property_type (file (read ...))"). init.qcom.usb.sh
+# reads ro.vendor.config.lgsi.market_name for the USB product string; without
+# it the string is empty and Windows fails the device (code 10, never
+# configured), seen 11/29 on the first enforcing boot. mediacodec reads them too.
+get_prop(domain, vendor_lenovo_config_prop)
+
+# Stock 082 types it public (vendor_public_property_type) and lets every
+# domain read it (lgsi_core_property_type); the Lenovo PenService
+# (system_app) reads ro.odm.lenovo.* (denied on 11/29 while it was internal).
+get_prop(domain, vendor_lenovotb_init_prop)

@@ -1,0 +1,36 @@
+ro.vendor.config.lgsi.          u:object_r:vendor_lenovo_config_prop:s0
+
+# Set from vendor.prop by vendor_init
+persist.vendor.bt.a2dp_offload_cap u:object_r:vendor_bluetooth_prop:s0
+
+# Camera HAL: module OTP checks and serial numbers
+vendor.main_back.               u:object_r:vendor_camera_prop:s0
+vendor.main_front.              u:object_r:vendor_camera_prop:s0
+vendor.main_macro.              u:object_r:vendor_camera_prop:s0
+vendor.camera.sn.               u:object_r:vendor_camera_prop:s0
+
+# Package variant (dtb region), see init.lenovo.region.sh
+ro.vendor.lenovo.dtb_region    u:object_r:vendor_lenovo_region_prop:s0 exact string
+
+# A Lenovo charge limit holds charging, see health/main.cpp
+vendor.lenovo.charge_hold      u:object_r:vendor_lenovo_charge_hold_prop:s0 exact bool
+
+# Dolby Vision
+persist.vendor.dolbyv.  u:object_r:vendor_dolbyv_prop:s0
+vendor.dolbyv.          u:object_r:vendor_dolbyv_prop:s0
+
+# Stock label (odm.prop)
+ro.odm.lenovo.supported_csr_type     u:object_r:vendor_lenovotb_init_prop:s0 exact string
+
+# Video super resolution state (QTI codec service), stock label
+vendor.zui.leai.vsr.state      u:object_r:vendor_zui_leai_vsr_state_prop:s0
+
+# Lenovo identity props set by prop_init (and the odm build.prop), stock 082
+# labels (lgsi drvonly property_contexts). ro.vendor.config.lgsi. keeps
+# vendor_lenovo_config_prop above (public, read by the Lenovo apps).
+ro.odm.lenovo.                 u:object_r:vendor_lenovotb_init_prop:s0
+persist.odm.lenovo.            u:object_r:vendor_lenovotb_init_prop:s0
+persist.vendor.lgsi.           u:object_r:vendor_lenovotb_init_prop:s0
+vendor.backcolor               u:object_r:vendor_lenovotb_init_prop:s0
+odm.lenovo.devinfo.write_cc    u:object_r:vendor_lenovotb_init_prop:s0
+ro.odm.fingerprint.update      u:object_r:vendor_lenovotb_init_prop:s0

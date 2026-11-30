@@ -1,0 +1,113 @@
+<compatibility-matrix version="1.0" type="framework">
+    <!-- Vendor HALs of the stock 082 firmware that the AOSP and QTI framework
+         matrices do not list (versions and instances from 082
+         vendor/etc/vintf/manifest/*.xml) -->
+    <!-- vendor.lenovo.hardware.battery-service.xml -->
+    <hal format="aidl" optional="true">
+        <name>vendor.lenovo.hardware.battery</name>
+        <version>5</version>
+        <interface>
+            <name>IBattery</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <!-- vendor.lenovo.hardware.display-service.xml -->
+    <hal format="aidl" optional="true">
+        <name>vendor.lenovo.hardware.display</name>
+        <version>3</version>
+        <interface>
+            <name>IDisplay</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <!-- vendor.lenovo.hardware.factory-service.xml -->
+    <hal format="aidl" optional="true">
+        <name>vendor.lenovo.hardware.factory</name>
+        <version>2</version>
+        <interface>
+            <name>IFactory</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <!-- vendor.lenovo.hardware.hyperschedule-service.xml -->
+    <hal format="aidl" optional="true">
+        <name>vendor.lenovo.hardware.hyperschedule</name>
+        <version>2</version>
+        <interface>
+            <name>IHyperschedule</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <!-- vendor.lenovo.hardware.keyboard.xml -->
+    <hal format="aidl" optional="true">
+        <name>vendor.lenovo.hardware.keyboard</name>
+        <version>2</version>
+        <interface>
+            <name>IKeyboard</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <!-- vendor.lenovo.hardware.misc-service.xml -->
+    <hal format="aidl" optional="true">
+        <name>vendor.lenovo.hardware.misc</name>
+        <version>1</version>
+        <interface>
+            <name>IMisc</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <!-- vendor.lenovo.hardware.performance-service.xml -->
+    <hal format="aidl" optional="true">
+        <name>vendor.lenovo.hardware.performance</name>
+        <version>1</version>
+        <interface>
+            <name>IPerformance</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <!-- vendor.lenovo.hardware.touchscreen-service.xml -->
+    <hal format="aidl" optional="true">
+        <name>vendor.lenovo.hardware.touchscreen</name>
+        <version>3</version>
+        <interface>
+            <name>ITouchscreen</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <!-- vendor.lenovo.hardware.usb.xml -->
+    <hal format="aidl" optional="true">
+        <name>vendor.lenovo.hardware.usb</name>
+        <version>1</version>
+        <interface>
+            <name>IUsb</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <!-- vendor.dolby.hardware.dms.xml -->
+    <hal format="hidl" optional="true">
+        <name>vendor.dolby.hardware.dms</name>
+        <version>2.0</version>
+        <interface>
+            <name>IDms</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <!-- dvs-aidl-service.xml -->
+    <hal format="aidl" optional="true">
+        <name>vendor.dolby.dvs</name>
+        <version>1</version>
+        <interface>
+            <name>IDvs</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <!-- c2_manifest_vendor.xml (Dolby Vision store; the AOSP matrix only has default[0-9]* and software) -->
+    <hal format="hidl" optional="true">
+        <name>android.hardware.media.c2</name>
+        <version>1.0</version>
+        <interface>
+            <name>IComponentStore</name>
+            <instance>dolby</instance>
+        </interface>
+    </hal>
+</compatibility-matrix>

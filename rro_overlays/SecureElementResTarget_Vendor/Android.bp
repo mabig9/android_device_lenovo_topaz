@@ -1,0 +1,11 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// Generated from the stock 082
+// vendor/overlay/SecureElementResTarget_Vendor.apk.
+
+runtime_resource_overlay {
+    name: "SecureElementResTarget_Vendor",
+    vendor: true,
+}

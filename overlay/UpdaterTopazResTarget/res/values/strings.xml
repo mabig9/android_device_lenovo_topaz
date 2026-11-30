@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- TB710FU builds: <package>.zip with <package>.json (hardware/lenovo/custom
+         tools/ota_json.py) in this SourceForge folder; the updater reads its RSS feed. -->
+    <string name="updater_server_url" translatable="false">https://sourceforge.net/projects/pixelos-unofficial-tb710fu/rss?path=/seventeen/OTA</string>
+</resources>

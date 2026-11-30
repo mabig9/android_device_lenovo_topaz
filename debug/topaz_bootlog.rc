@@ -1,0 +1,14 @@
+# TB710FU bring-up only (debug/, TOPAZ_DEBUG=true)
+on early-init
+    loglevel 7
+    write /proc/sys/kernel/printk_devkmsg on
+
+on post-fs
+    start topaz_bootlog
+
+service topaz_bootlog /system/bin/sh /system_ext/bin/topaz_bootlog.sh
+    user root
+    group root log system
+    disabled
+    oneshot
+    seclabel u:r:su:s0

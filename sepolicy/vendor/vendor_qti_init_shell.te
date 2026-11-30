@@ -1,0 +1,4 @@
+# init.qcom.sh sets the QDSS (CoreSight) trace ids; stock 082 allows it.
+allow vendor_qti_init_shell vendor_sysfs_qdss_dev:file { rw_file_perms setattr };
+# Stock 082 does not audit its getprop of default_prop either.
+dontaudit vendor_qti_init_shell default_prop:file read;

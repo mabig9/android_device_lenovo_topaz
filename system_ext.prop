@@ -1,0 +1,32 @@
+# Generated from the stock 082 system_ext/etc/build.prop
+# (TB710FU_ROW_OPEN_USER_Q00019.0_A16_ZUI_17.5.04.082_ST_260817).
+
+# from variable PRODUCT_SYSTEM_EXT_PROPERTIES
+persist.settings.large_screen_opt.enabled=true
+ro.config.isolated_compilation_enabled=true
+ro.audio.ihaladaptervendorextension_enabled=true
+bluetooth.profile.pbap.sim.enabled=true
+bluetooth.hfp.codec_aptx_voice.enabled=true
+bluetooth.hfp.swb.aptx.power_management.enabled=true
+ro.bluetooth.leaudio_offload.supported=true
+bluetooth.device.class_of_device=90,2,12
+persist.bluetooth.leaudio_offload.disabled=false
+persist.bluetooth.leaudio.bypass_allow_list=true
+bluetooth.leaudio.dual_bidirection_swb.supported=true
+persist.bluetooth.leaudio.notify.idle.during.call=true
+persist.vendor.bluetooth.haltest=true
+bluetooth.profile.sap.server.enabled=true
+persist.vendor.dpm.feature=11
+ro.telephony.sim_slots.count=2
+telephony.active_modems.max_count=2
+
+# lapis tree (AOSP adaptations)
+# Pixel Launcher reads desktop mode support by Google's resource ID; skip that check.
+persist.wm.debug.desktop_mode_enforce_device_restrictions=false
+persist.wm.debug.show_home_behind_desktop=true
+persist.wm.debug.enter_desktop_by_default_on_freeform_display=true
+# Stock init copies ro.vendor.config.lgsi.device.type here (lgsi_prop.cfg);
+# the Lenovo apps read it for the tablet dialog layout.
+ro.config.lgsi.device.type=pad
+# Linear brightness slider like stock ZUI (ro.sys.zui.param.* is linear)
+sys.brightness.disable_gamma_conversion=true

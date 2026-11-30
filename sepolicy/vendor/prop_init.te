@@ -1,0 +1,41 @@
+# prop_init (vendor/bin/prop_init, started on boot by prop_init.rc): the
+# stock Lenovo helper that publishes the Lenovo identity (ro.odm.lenovo.*)
+# read from devinfo and persist. These are the stock 082 vendor policy rules
+# for prop_init (vendor_sepolicy.cil), nothing added. Stock gives it no
+# write access to the devinfo block device, so that open stays denied.
+type prop_init, domain;
+type prop_init_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(prop_init)
+
+set_prop(prop_init, vendor_lenovotb_init_prop)
+# Stock gives set only: reading serialno_prop is neverallowed for vendor domains.
+allow prop_init serialno_prop:property_service set;
+get_prop(prop_init, hwservicemanager_prop)
+
+allow prop_init self:netlink_generic_socket { create bind read write getattr setopt };
+allow prop_init self:capability net_admin;
+allow prop_init kmsg_device:chr_file w_file_perms;
+
+allow prop_init block_device:dir search;
+allow prop_init rootfs:dir r_dir_perms;
+allow prop_init rootfs:file r_file_perms;
+allow prop_init gsi_metadata_file_type:dir search;
+allow prop_init metadata_file:dir search;
+allow prop_init gsi_public_metadata_file:file r_file_perms;
+allow prop_init proc_bootconfig:file r_file_perms;
+allow prop_init proc_cmdline:file r_file_perms;
+allow prop_init sysfs_dt_firmware_android:dir { read search };
+allow prop_init sysfs_dt_firmware_android:file { read getattr open };
+allow prop_init mnt_vendor_file:dir create_dir_perms;
+allow prop_init mnt_vendor_file:file create_file_perms;
+allow prop_init vendor_shell_exec:file execute_no_trans;
+
+allow prop_init hwservicemanager:binder call;
+allow prop_init hwservicemanager:file { read write open };
+allow prop_init vendor_hal_soter_hwservice:hwservice_manager find;
+allow prop_init vendor_hal_soter_qti:binder call;
+
+# The WLAN persist directory (kiwi_v2) has its own label here; stock leaves it
+# mnt_vendor_file, which prop_init may read (ro.odm.lenovo.wifiaddr). Read only.
+allow prop_init vendor_persist_wlan_file:dir r_dir_perms;
+allow prop_init vendor_persist_wlan_file:file r_file_perms;

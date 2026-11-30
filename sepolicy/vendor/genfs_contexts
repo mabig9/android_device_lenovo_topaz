@@ -1,0 +1,30 @@
+# Lenovo (Huaqin) hardware info, read by the sensors HAL
+
+# Lenovo pogo keyboard state (keyboard HAL)
+genfscon sysfs /devices/platform/soc/soc:lenovo_kb u:object_r:vendor_sysfs_lenovo_kb:s0
+# Its wakeup source stays a wakeup node (stock does the same), else
+# system_suspend cannot read the wakeup statistics under it.
+genfscon sysfs /devices/platform/soc/soc:lenovo_kb/wakeup u:object_r:sysfs_wakeup:s0
+
+# Touch panel pen id (touchscreen HAL)
+genfscon proc /Pen_ID u:object_r:vendor_proc_lenovo_touch:s0
+
+# Pen/keyboard wireless charging transmitter (pen attach, MAC, Qi commands)
+genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,battery_charger/power_supply/wls_tx u:object_r:vendor_sysfs_wls_tx:s0
+genfscon sysfs /firmware/fdt u:object_r:vendor_sysfs_fdt:s0
+
+# extend_reclaim.ko (init.lenovo.zram.rc chowns it); stock labels it sysfs_zram
+genfscon sysfs /kernel/extend_reclaim/reclaim u:object_r:sysfs_zram:s0
+
+# Wakeup sources the stock vendor policy labels sysfs_wakeup; without them
+# system_suspend cannot read their statistics (genfscon is a prefix match, so
+# ".../wakeup" covers the numbered wakeupNN directories).
+genfscon sysfs /devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/888000.qcom,qup_uart/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a90000.spi/spi_master/spi0/spi0.0/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,battery_charger/power_supply/wls_tx/wakeup u:object_r:sysfs_wakeup:s0
+# Wakeup sources seen denied for system_suspend on this device (11/24):
+# the hall switch and the i2c-5 0x0e device.
+genfscon sysfs /devices/platform/soc/soc:hall_switch/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a8c000.i2c/i2c-5/5-000e/wakeup u:object_r:sysfs_wakeup:s0
+# The a9c000 uart wakeup source (stock 082 label), seen denied 11/29.
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a9c000.uart/wakeup u:object_r:sysfs_wakeup:s0

@@ -1,0 +1,18 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Postinstall step of the system_ext partition (AB_OTA_POSTINSTALL_CONFIG in
+// device.mk). Static: it runs from the new system_ext image, in Android and in
+// recovery (sideload).
+cc_binary {
+    name: "topaz_region_check",
+    srcs: ["topaz_region_check.cpp"],
+    system_ext_specific: true,
+    static_executable: true,
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}

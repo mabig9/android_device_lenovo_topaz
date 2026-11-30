@@ -1,0 +1,7 @@
+# topaz_region_check (system_ext postinstall step, in Android and recovery):
+# reads the region of the running dtb and the dtb of the new vendor_boot
+# (/dev/block/by-name/vendor_boot_[ab]); writes nothing
+allow postinstall vendor_sysfs_fdt:file r_file_perms;
+allow postinstall block_device:dir search;
+allow postinstall block_device:lnk_file read;
+allow postinstall boot_block_device:blk_file r_file_perms;

@@ -1,0 +1,21 @@
+# Denials without a functional effect, not audited (11/29 enforcing boots).
+
+# Developer options: SettingsLib SystemPropPoker looks up every service; AOSP
+# already does not audit some of these finds (system_app.te).
+dontaudit system_app {
+    system_suspend_control_service
+    system_suspend_control_internal_service
+    tracingproxy_service
+}:service_manager find;
+# ... and transacts on each; the system daemons it may not call:
+dontaudit system_app { artd netd storaged system_suspend vold }:binder call;
+
+# System daemons touch the vendor libutils (same_process_hal_file) when the
+# sysprop poke above reaches them (seen: keystore, credstore, drmserver,
+# incidentd, gatekeeperd, update_engine) and adbroot at boot; they keep
+# working without it.
+dontaudit coredomain same_process_hal_file:file read;
+
+# SystemUI probes persist.bluetooth.finder.supported, which AOSP lets only
+# gmscore_app and the Bluetooth HAL read; keep that and do not audit it.
+dontaudit platform_app bluetooth_finder_prop:file read;
